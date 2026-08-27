@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF0F5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>¡Feliz Cumpleaños Tefy! 🐧💖</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Music Toggle Button -->
+  <button id="music-toggle" class="music-toggle" aria-label="Música de Cumpleaños">🎵</button>
+
+  <!-- Entrance Envelope Modal -->
+  <div id="envelope-modal" class="envelope-modal">
+    <div id="envelope-btn" class="envelope-container">
+      <div class="wax-seal">💌</div>
+      <div class="envelope-text">Para Tefy</div>
+      <div class="envelope-subtext">¡Toca para abrir tu sorpresa! ✨</div>
+    </div>
+
+    <div class="waddling-penguin-preview">
+      <!-- Cute Chibi SVG Penguin Waddling -->
+      <svg class="waddling-penguin-svg" viewBox="0 0 100 100">
+        <!-- Body -->
+        <ellipse cx="50" cy="55" rx="32" ry="36" fill="#3D405B"/>
+        <!-- Belly -->
+        <ellipse cx="50" cy="58" rx="22" ry="26" fill="#FFFFFF"/>
+        <!-- Cheeks -->
+        <circle cx="36" cy="52" r="5" fill="#FF85A1" opacity="0.6"/>
+        <circle cx="64" cy="52" r="5" fill="#FF85A1" opacity="0.6"/>
+        <!-- Eyes -->
+        <circle cx="40" cy="46" r="4" fill="#1A1A1A"/>
+        <circle cx="41.5" cy="44.5" r="1.5" fill="#FFFFFF"/>
+        <circle cx="60" cy="46" r="4" fill="#1A1A1A"/>
+        <circle cx="61.5" cy="44.5" r="1.5" fill="#FFFFFF"/>
+        <!-- Beak -->
+        <polygon points="50,49 44,55 56,55" fill="#FFB703"/>
+        <!-- Party Hat -->
+        <polygon points="50,15 38,36 62,36" fill="#FF477E"/>
+        <circle cx="50" cy="14" r="5" fill="#FFD6E0"/>
+        <!-- Feet -->
+        <ellipse cx="38" cy="90" rx="8" ry="4" fill="#FFB703"/>
+        <ellipse cx="62" cy="90" rx="8" ry="4" fill="#FFB703"/>
+      </svg>
+      <span style="font-size: 0.9rem; color: #888; font-weight: 600;">Un pingüinito te trae una carta... 🐧</span>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+
+    <!-- Hero Card -->
+    <section class="cute-card hero-section">
+      <div class="badge-tag">
+        <span>✨ DÍA SUPER ESPECIAL ✨</span>
+      </div>
+      <h1 class="main-title">¡Feliz Cumpleaños, Tefy! 🐧💖</h1>
+      
+      <div class="hero-img-wrapper">
+        <img src="assets/images/penguin_cake.jpg" alt="Pingüinito de Cumpleaños para Tefy">
+      </div>
+
+      <p class="subtitle">
+        ¡Hoy celebramos el cumpleaños de una persona supremamente especial! Que tu día esté lleno de magia, sonrisas y momentos inolvidables. Eres alguien que hace el mundo mucho más bonito. 🌸✨
+      </p>
+    </section>
+
+    <!-- Interactive Cake Section -->
+    <section class="cute-card cake-section">
+      <div class="section-heading">
+        <span>🎂</span> Toca el Pastel de Tefy
+      </div>
+      <p style="font-size: 0.95rem; color: #666;">Haz un deseo muy especial y toca o sopla las velitas 🕯️✨</p>
+
+      <div id="cake-container" class="interactive-cake-container">
+        <svg class="cake-svg" viewBox="0 0 200 180">
+          <!-- Cake Base Plate -->
+          <ellipse cx="100" cy="155" rx="85" ry="15" fill="#FFD6E0"/>
+          <ellipse cx="100" cy="152" rx="78" ry="12" fill="#FFFFFF"/>
+          
+          <!-- Bottom Tier -->
+          <rect x="35" y="90" width="130" height="55" rx="12" fill="#FF85A1"/>
+          <!-- Frosting drips -->
+          <path d="M 35 90 Q 45 105 55 90 Q 65 108 75 90 Q 85 106 95 90 Q 105 108 115 90 Q 125 106 135 90 Q 145 108 155 90 Q 165 105 165 90 L 165 100 L 35 100 Z" fill="#FFFFFF"/>
+
+          <!-- Top Tier -->
+          <rect x="55" y="55" width="90" height="40" rx="10" fill="#FFA3B5"/>
+          <path d="M 55 55 Q 65 68 75 55 Q 85 70 95 55 Q 105 70 115 55 Q 125 70 135 55 Q 145 68 145 55 L 145 65 L 55 65 Z" fill="#FFFFFF"/>
+
+          <!-- Candles -->
+          <!-- Candle 1 -->
+          <rect x="75" y="30" width="6" height="26" rx="3" fill="#70A6FF"/>
+          <path class="candle-flame" d="M 78 18 Q 84 25 78 30 Q 72 25 78 18 Z" fill="#FFB703"/>
+
+          <!-- Candle 2 (Center) -->
+          <rect x="97" y="24" width="6" height="32" rx="3" fill="#FF477E"/>
+          <path class="candle-flame" d="M 100 12 Q 106 19 100 24 Q 94 19 100 12 Z" fill="#FFB703"/>
+
+          <!-- Candle 3 -->
+          <rect x="119" y="30" width="6" height="26" rx="3" fill="#FFB703"/>
+          <path class="candle-flame" d="M 122 18 Q 128 25 122 30 Q 116 25 122 18 Z" fill="#FFB703"/>
+        </svg>
+      </div>
+
+      <button id="wish-btn" class="wish-btn">
+        <span>✨ ¡Pedir un Deseo!</span>
+      </button>
+
+      <div id="wish-modal-msg" class="wish-modal-msg">
+        🎉 ¡Pufff! Las velitas se apagan y tu deseo vuela directo al cielo. ¡Que este nuevo año esté lleno de momentos mágicos, sueños cumplidos y la mayor felicidad para ti, Tefy! 💕🐧
+      </div>
+    </section>
+
+    <!-- Polaroid Gallery Carousel -->
+    <section class="cute-card gallery-section">
+      <div class="section-heading">
+        <span>📸</span> Postales Especiales
+      </div>
+      <p style="font-size: 0.95rem; color: #666;">Desliza a los lados para ver tus regalitos ➡️</p>
+
+      <div class="polaroid-slider">
+        <!-- Polaroid 1 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img-box">
+            <img src="assets/images/penguin_hug.jpg" alt="Abrazos Especiales">
+          </div>
+          <div class="polaroid-caption">Abrazos Especiales 🫂✨</div>
+          <div class="polaroid-desc">Un vale infinito por esos abrazos calientitos, risas que contagian y pláticas interminables que hacen tan bien al corazón.</div>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img-box">
+            <img src="assets/images/penguin_balloons.jpg" alt="Pingüinito con globos">
+          </div>
+          <div class="polaroid-caption">Miles de Sonrisas 🎈</div>
+          <div class="polaroid-desc">Que cada día de este nuevo año te regale mil motivos para sonreír con esa luz tan única que tienes.</div>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img-box">
+            <img src="assets/images/penguin_gift.jpg" alt="Para una Personita Especial">
+          </div>
+          <div class="polaroid-caption">Para una Personita Especial 🎁</div>
+          <div class="polaroid-desc">Deseándote siempre lo mejor en tu día y que cumplas muchísimos años más llenos de alegría, Tefy. ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasons Why Tefy is Special -->
+    <section class="cute-card reasons-section">
+      <div class="section-heading">
+        <span>💌</span> Notas Tiernas para Tefy
+      </div>
+      <p style="font-size: 0.95rem; color: #666; margin-bottom: 4px;">Toca cada huellita para leer la nota 🐾</p>
+
+      <div class="reason-card">
+        <div class="reason-icon">🌸</div>
+        <div class="reason-content">
+          <div class="reason-title">Tu magia única</div>
+          <div class="reason-detail">Tienes una energía verdaderamente mágica que transforma todo a tu alrededor y hace sonreír sin darse cuenta.</div>
+        </div>
+      </div>
+
+      <div class="reason-card">
+        <div class="reason-icon">⭐</div>
+        <div class="reason-content">
+          <div class="reason-title">Tu conexión tan linda</div>
+          <div class="reason-detail">Es genial lo fácil que es hablar contigo y la buena vibra que compartimos siempre; cada plática se siente súper natural y bonita.</div>
+        </div>
+      </div>
+
+      <div class="reason-card">
+        <div class="reason-icon">💖</div>
+        <div class="reason-content">
+          <div class="reason-title">Lo mucho que vales</div>
+          <div class="reason-detail">Nunca olvides lo increíble, valiosa y brillante que eres. Ocupas un lugar verdaderamente especial.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surprise Gift Box Section -->
+    <section class="cute-card gift-section">
+      <div class="section-heading">
+        <span>🎁</span> Tu Regalo Final
+      </div>
+      <p style="font-size: 0.95rem; color: #666;">Toca la cajita de regalo para abrir tu gran sorpresa</p>
+
+      <div id="gift-box" class="gift-box-interactive">
+        <svg class="gift-box-svg" viewBox="0 0 120 120">
+          <!-- Box Base -->
+          <rect x="20" y="45" width="80" height="60" rx="10" fill="#FF85A1"/>
+          <rect x="53" y="45" width="14" height="60" fill="#FFD6E0"/>
+          
+          <!-- Box Lid -->
+          <rect x="15" y="32" width="90" height="18" rx="6" fill="#FF477E"/>
+          <rect x="53" y="18" width="14" height="18" fill="#FFF"/>
+
+          <!-- Bow Ribbons -->
+          <path d="M 40 22 C 30 10 50 10 55 30 Z" fill="#FFD6E0"/>
+          <path d="M 80 22 C 90 10 70 10 65 30 Z" fill="#FFD6E0"/>
+          <circle cx="60" cy="28" r="6" fill="#FFF"/>
+        </svg>
+      </div>
+
+      <div id="gift-modal-card" class="gift-modal-card">
+        <img class="gift-card-img" src="assets/images/penguin_gift.jpg" alt="Sorpresa Tefy">
+        <h3 style="font-family: 'Pacifico', cursive; color: var(--text-pink); font-size: 1.5rem;">¡Feliz Cumpleaños Tefy! 🎉</h3>
+        <p style="font-size: 0.95rem; color: #555; line-height: 1.5; text-align: center;">
+          ¡Que hoy te consientan como la reina que eres, comas mucho pastel y la pases increíble! Eres una persona inolvidable para mí. 💖🐧✨
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-text">
+      <span>Hecho especialmente para alguien tan única como Tefy 💖🐧</span>
+      <svg class="footer-penguin" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="#FF85A1"/>
+        <ellipse cx="50" cy="55" rx="20" ry="22" fill="#FFF"/>
+        <circle cx="43" cy="48" r="3" fill="#1A1A1A"/>
+        <circle cx="57" cy="48" r="3" fill="#1A1A1A"/>
+        <polygon points="50,51 46,55 54,55" fill="#FFB703"/>
+      </svg>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
